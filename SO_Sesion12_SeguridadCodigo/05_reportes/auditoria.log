@@ -1,0 +1,3 @@
+2026-07-01 18:39:28 | tipo=ACCESO_PERMITIDO | usuario=e64ec1f0abed | recurso=/datos/reporte.txt | detalle=lectura exitosa
+2026-07-01 18:39:28 | tipo=ACCESO_RECHAZADO | usuario=9546f51c2d08 | recurso=/datos/config.cfg | detalle=permisos insuficientes
+2026-07-01 18:39:28 | tipo=ERROR_VALIDACION | usuario=e64ec1f0abed | recurso=/datos/notas.csv | detalle=formato de entrada invalido

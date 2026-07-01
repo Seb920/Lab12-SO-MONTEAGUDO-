@@ -1,0 +1,117 @@
+Auditoria local de codigo - mié 01 jul 2026 18:11:19 -05
+Proyecto: /home/ububtusng2/SO_Sesion12_SeguridadCodigo
+--------------------------------------
+[1] Archivos detectados
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/05_reportes/log_seguro.py
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/auditor_codigo_local.sh
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_inseguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria_segura.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_seguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_inseguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_seguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/saludo.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/ping_inseguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/host_seguro.c
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/04_permisos/temp_inseguro.sh
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/04_permisos/temp_seguro.sh
+
+[2] Patrones de riesgo
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/05_reportes/log_seguro.py:8:password = "ClaveSuperSecreta123"  # nunca se registra en el log
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/auditor_codigo_local.sh:24:grep -RInE "strcpy|strcat|gets\(|sprintf\(|system\(|chmod 777|password\s*=|token\s*=" \
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_inseguro.c:10:    strcpy(nombre, argv[1]);
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/ping_inseguro.c:11:    return system(comando);
+
+[3] cppcheck
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/saludo.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c:2:0: information: Include file: <stdlib.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c:3:0: information: Include file: <errno.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <errno.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c:4:0: information: Include file: <limits.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <limits.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/01_entorno/validar_numero.c:6:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_inseguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_inseguro.c:2:0: information: Include file: <string.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <string.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_inseguro.c:4:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_seguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_seguro.c:2:0: information: Include file: <string.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <string.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/buffer_seguro.c:4:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_inseguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_inseguro.c:3:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_seguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/formato_seguro.c:3:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria.c:1:0: information: Include file: <stdlib.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria.c:2:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria.c:10:10: error: Array 'datos[10]' accessed at index 10, which is out of bounds. [arrayIndexOutOfBounds]
+    datos[10] = 99;
+         ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria.c:12:5: error: Memory leak: datos [memleak]
+    return 0;
+    ^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria_segura.c:1:0: information: Include file: <stdlib.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/02_memoria/fuga_memoria_segura.c:2:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/host_seguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/host_seguro.c:2:0: information: Include file: <ctype.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <ctype.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/host_seguro.c:3:0: information: Include file: <string.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <string.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/ping_inseguro.c:1:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/ping_inseguro.c:2:0: information: Include file: <stdlib.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdlib.h>
+^
+/home/ububtusng2/SO_Sesion12_SeguridadCodigo/03_inyeccion/ping_inseguro.c:4:26: style: Parameter 'argv' can be declared as const array [constParameter]
+int main(int argc, char *argv[]) {
+                         ^
+nofile:0:0: information: Active checkers: 113/592 (use --checkers-report=<filename> to see details) [checkersReport]
+
+
+[4] shellcheck
+Revisando /home/ububtusng2/SO_Sesion12_SeguridadCodigo/auditor_codigo_local.sh
+Revisando /home/ububtusng2/SO_Sesion12_SeguridadCodigo/04_permisos/temp_inseguro.sh
+Revisando /home/ububtusng2/SO_Sesion12_SeguridadCodigo/04_permisos/temp_seguro.sh

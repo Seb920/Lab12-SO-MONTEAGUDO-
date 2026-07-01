@@ -1,0 +1,57 @@
+===== TIPO DE BINARIO =====
+-- Basico:
+-- Seguro:
+
+===== GNU_RELRO =====
+-- Basico:
+  GNU_RELRO      0x0000000000002da8 0x0000000000003da8 0x0000000000003da8
+-- Seguro:
+  GNU_RELRO      0x0000000000002da8 0x0000000000003da8 0x0000000000003da8
+
+===== SECCIONES GOT PLT TEXT =====
+-- Basico:
+  [11] .rela.plt         RELA             0000000000000670  00000670
+  [13] .plt              PROGBITS         0000000000001020  00001020
+  [14] .plt.got          PROGBITS         0000000000001060  00001060
+  [15] .plt.sec          PROGBITS         0000000000001070  00001070
+  [16] .text             PROGBITS         00000000000010a0  000010a0
+  [24] .got              PROGBITS         0000000000003fa8  00002fa8
+-- Seguro:
+  [11] .rela.plt         RELA             0000000000000698  00000698
+  [13] .plt              PROGBITS         0000000000001020  00001020
+  [14] .plt.got          PROGBITS         0000000000001060  00001060
+  [15] .plt.sec          PROGBITS         0000000000001070  00001070
+  [16] .text             PROGBITS         00000000000010a0  000010a0
+  [24] .got              PROGBITS         0000000000003fa8  00002fa8
+
+===== OBJDUMP primeras lineas =====
+
+binario_seguro:     formato del fichero elf64-x86-64
+
+
+Desensamblado de la sección .init:
+
+0000000000001000 <_init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    $0x8,%rsp
+    1008:	48 8b 05 d9 2f 00 00 	mov    0x2fd9(%rip),%rax        # 3fe8 <__gmon_start__@Base>
+    100f:	48 85 c0             	test   %rax,%rax
+    1012:	74 02                	je     1016 <_init+0x16>
+    1014:	ff d0                	call   *%rax
+    1016:	48 83 c4 08          	add    $0x8,%rsp
+    101a:	c3                   	ret
+
+Desensamblado de la sección .plt:
+
+0000000000001020 <.plt>:
+    1020:	ff 35 8a 2f 00 00    	push   0x2f8a(%rip)        # 3fb0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 8c 2f 00 00    	jmp    *0x2f8c(%rip)        # 3fb8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+    1030:	f3 0f 1e fa          	endbr64
+    1034:	68 00 00 00 00       	push   $0x0
+    1039:	e9 e2 ff ff ff       	jmp    1020 <_init+0x20>
+    103e:	66 90                	xchg   %ax,%ax
+    1040:	f3 0f 1e fa          	endbr64
+    1044:	68 01 00 00 00       	push   $0x1
+    1049:	e9 d2 ff ff ff       	jmp    1020 <_init+0x20>
+    104e:	66 90                	xchg   %ax,%ax
